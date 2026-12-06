@@ -1340,6 +1340,11 @@ components:
           minItems: 1
           type: array
       type: object
+      x-rules:
+      - when policies are imported, each policy reference-id must be unique
+      - when catalogs are imported, each catalog reference-id must be unique
+      - when guidance is imported, each guidance reference-id must be unique
+      - constraint ids must be unique across all catalog and guidance imports
       x-status: experimental
     Justification:
       description: Justification provides the assessment data and exception references that justify an enforcement action.

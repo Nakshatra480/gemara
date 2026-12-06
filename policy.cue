@@ -73,6 +73,38 @@ import "list"
 	policies?: [#ArtifactMapping, ...#ArtifactMapping]
 	catalogs?: [#CatalogImport, ...#CatalogImport]
 	guidance?: [#GuidanceImport, ...#GuidanceImport]
+
+	// when policies are imported, each policy reference-id must be unique
+	if policies != _|_ {
+		_uniquePolicyImportIds: {for i, p in policies {(p."reference-id"): i}}
+	}
+
+	// when catalogs are imported, each catalog reference-id must be unique
+	if catalogs != _|_ {
+		_uniqueCatalogImportIds: {for i, c in catalogs {(c."reference-id"): i}}
+	}
+
+	// when guidance is imported, each guidance reference-id must be unique
+	if guidance != _|_ {
+		_uniqueGuidanceImportIds: {for i, g in guidance {(g."reference-id"): i}}
+	}
+
+	// constraint ids must be unique across all catalog and guidance imports
+	_uniqueConstraintIds: {
+		if catalogs != _|_
+		for i, c in catalogs
+		if c.constraints != _|_
+		for j, con in c.constraints {
+			(con.id): "catalogs.\(i).constraints.\(j)"
+		}
+
+		if guidance != _|_
+		for i, g in guidance
+		if g.constraints != _|_
+		for j, con in g.constraints {
+			(con.id): "guidance.\(i).constraints.\(j)"
+		}
+	}
 }
 
 // ImplementationPlan defines when and how the policy becomes active.

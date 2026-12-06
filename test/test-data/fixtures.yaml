@@ -538,12 +538,40 @@ fixtures:
       expect: invalid
       cue-error: '_uniqueAcceptedRiskIds."ACC-RESIDUAL-01"'
 
+  - files: [test/test-data/bad-policy-duplicate-catalog-import.yaml]
+    definition: '#Policy'
+    description: 'catalog imported twice under the same reference-id'
+    schema:
+      expect: invalid
+      cue-error: '_uniqueCatalogImportIds."NIST-800-53"'
+
+  - files: [test/test-data/bad-policy-duplicate-constraint-id.yaml]
+    definition: '#Policy'
+    description: 'constraint id reused across catalog and guidance imports'
+    schema:
+      expect: invalid
+      cue-error: '_uniqueConstraintIds."cloud-access-review"'
+
+  - files: [test/test-data/bad-policy-duplicate-guidance-import.yaml]
+    definition: '#Policy'
+    description: 'guidance imported twice under the same reference-id'
+    schema:
+      expect: invalid
+      cue-error: '_uniqueGuidanceImportIds."ISO-27001"'
+
   - files: [test/test-data/bad-policy-duplicate-mitigated-risk-id.yaml]
     definition: '#Policy'
     description: 'duplicate mitigated risk id'
     schema:
       expect: invalid
       cue-error: '_uniqueMitigatedRiskIds."MIT-ACCESS-01"'
+
+  - files: [test/test-data/bad-policy-duplicate-policy-import.yaml]
+    definition: '#Policy'
+    description: 'policy imported twice under the same reference-id'
+    schema:
+      expect: invalid
+      cue-error: '_uniquePolicyImportIds."ORG-BASELINE"'
 
   - files: [test/test-data/bad-policy-empty-catalog-applicability.yaml]
     definition: '#Policy'

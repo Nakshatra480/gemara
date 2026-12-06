@@ -1,0 +1,71 @@
+metadata:
+  id: "security-policy-duplicate-constraint-id"
+  type: Policy
+  gemara-version: "1.1.0"
+  description: "Information security policy with stakeholders and role assignments"
+  version: "1.0.0"
+  author:
+    id: security-team
+    name: "Security Team"
+    type: Human
+  mapping-references:
+    - id: "NIST-800-53"
+      title: "NIST Special Publication 800-53"
+      version: "Rev. 5"
+      url: "https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final"
+    - id: "ISO-27001"
+      title: "ISO/IEC 27001"
+      version: "2022"
+      url: "https://www.iso.org/standard/27001"
+
+title: "Information Security Policy with Stakeholders"
+
+stakeholders:
+  parties:
+    - id: sec-ops
+      name: Security Operations
+      type: Group
+      contact:
+        name: SecOps Lead
+        email: secops@company.com
+    - id: ciso-office
+      name: CISO Office
+      type: Group
+  roles:
+    - id: accountable
+      title: Accountable
+    - id: responsible
+      title: Responsible
+  assignments:
+    - role-id: accountable
+      party-ids: [ciso-office]
+    - role-id: responsible
+      party-ids: [sec-ops]
+
+contacts:
+  responsible:
+    - responsible
+  accountable:
+    - accountable
+
+scope:
+  in:
+    technologies:
+      - "Cloud Computing"
+
+imports:
+  catalogs:
+    - reference-id: "NIST-800-53"
+      constraints:
+        - id: "cloud-access-review"
+          target-id: "AC-1"
+          text: "Review cloud access control policy at least quarterly"
+  guidance:
+    - reference-id: "ISO-27001"
+      constraints:
+        - id: "cloud-access-review"
+          target-id: "A.5.15"
+          text: "Review access control rules for cloud services at least quarterly"
+
+adherence:
+  non-compliance: "Non-compliant systems will be quarantined pending remediation"
